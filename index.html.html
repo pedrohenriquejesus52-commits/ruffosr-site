@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ruffos Cars – Automóveis de Luxo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --white: #ffffff;
+    --off-white: #f8f7f5;
+    --cream: #f2ede6;
+    --gold: #b89a5a;
+    --gold-light: #d4b87a;
+    --gold-dark: #8a7040;
+    --black: #0d0d0d;
+    --gray-dark: #1a1a1a;
+    --gray-mid: #4a4a4a;
+    --gray-light: #9a9a9a;
+    --border: #e0d8cc;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--white);
+    color: var(--black);
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 60px;
+    height: 80px;
+    background: rgba(255,255,255,0.96);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(12px);
+  }
+
+  .nav-logo {
+    display: flex; flex-direction: column; line-height: 1;
+  }
+  .nav-logo .brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px; font-weight: 600; letter-spacing: 4px;
+    color: var(--black);
+  }
+  .nav-logo .tagline {
+    font-size: 9px; font-weight: 300; letter-spacing: 5px;
+    color: var(--gold); text-transform: uppercase; margin-top: 2px;
+  }
+
+  .nav-links {
+    display: flex; gap: 36px; list-style: none;
+  }
+  .nav-links a {
+    font-size: 11px; font-weight: 400; letter-spacing: 3px;
+    text-transform: uppercase; text-decoration: none;
+    color: var(--gray-mid);
+    transition: color .3s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -3px; left: 0; right: 0;
+    height: 1px; background: var(--gold);
+    transform: scaleX(0); transition: transform .3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+
+  .nav-cta {
+    font-size: 10px; font-weight: 400; letter-spacing: 3px;
+    text-transform: uppercase; text-decoration: none;
+    color: var(--white); background: var(--black);
+    padding: 12px 24px; border: 1px solid var(--black);
+    transition: all .3s;
+  }
+  .nav-cta:hover { background: var(--gold); border-color: var(--gold); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+  }
+
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 80px 60px 80px 80px;
+    background: var(--white);
+  }
+
+  .hero-eyebrow {
+    font-size: 10px; font-weight: 400; letter-spacing: 5px;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 32px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .hero-eyebrow::before {
+    content: ''; width: 40px; height: 1px; background: var(--gold);
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(52px, 5vw, 80px);
+    font-weight: 300; line-height: 1.1;
+    color: var(--black); margin-bottom: 32px;
+  }
+  .hero-title em {
+    font-style: italic; color: var(--gold);
+  }
+
+  .hero-desc {
+    font-size: 14px; font-weight: 300; line-height: 1.9;
+    color: var(--gray-mid); max-width: 420px; margin-bottom: 52px;
+  }
+
+  .hero-actions {
+    display: flex; gap: 20px; align-items: center;
+  }
+
+  .btn-primary {
+    display: inline-block; text-decoration: none;
+    font-size: 10px; font-weight: 500; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--white);
+    background: var(--black); padding: 18px 40px;
+    border: 1px solid var(--black); transition: all .3s;
+  }
+  .btn-primary:hover { background: var(--gold); border-color: var(--gold); }
+
+  .btn-secondary {
+    display: inline-block; text-decoration: none;
+    font-size: 10px; font-weight: 400; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--gray-mid);
+    transition: color .3s;
+  }
+  .btn-secondary:hover { color: var(--gold); }
+
+  .hero-right {
+    position: relative; overflow: visible;
+    background: var(--gray-dark);
+    padding: 28px;
+  }
+
+  /* moldura dourada decorativa */
+  .hero-right::before {
+    content: '';
+    position: absolute;
+    top: 8px; left: 8px; right: -8px; bottom: -8px;
+    border: 2px solid var(--gold);
+    pointer-events: none;
+    z-index: 0;
+    opacity: .6;
+  }
+  .hero-right::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    border: 1px solid rgba(184,154,90,.3);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .hero-img-frame {
+    position: relative; overflow: hidden;
+    width: 100%; height: 100%;
+    z-index: 1;
+  }
+
+  .hero-img {
+    width: 100%; height: 100%; object-fit: cover;
+    opacity: .82;
+    transition: transform 8s ease;
+    display: block;
+  }
+  .hero-img-frame:hover .hero-img { transform: scale(1.04); }
+
+  .hero-badge {
+    position: absolute; bottom: 24px; right: 24px;
+    width: 110px; height: 110px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 50%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 4px; backdrop-filter: blur(8px);
+    background: rgba(0,0,0,.4);
+    z-index: 2;
+  }
+  .hero-badge span:first-child {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px; font-weight: 300; color: var(--white);
+  }
+  .hero-badge span:last-child {
+    font-size: 8px; letter-spacing: 3px; color: var(--gold); text-transform: uppercase;
+  }
+
+  /* ─── DIVIDER ─── */
+  .gold-bar {
+    height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 0;
+  }
+
+  /* ─── STATS ─── */
+  .stats {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    border-bottom: 1px solid var(--border);
+  }
+  .stat-item {
+    padding: 48px 40px;
+    border-right: 1px solid var(--border);
+    text-align: center;
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px; font-weight: 300; color: var(--black);
+    line-height: 1;
+  }
+  .stat-num span { color: var(--gold); }
+  .stat-label {
+    font-size: 10px; font-weight: 300; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--gray-light);
+    margin-top: 10px;
+  }
+
+  /* ─── SECTION HEADER ─── */
+  .section-header {
+    text-align: center; padding: 80px 60px 60px;
+  }
+  .section-eyebrow {
+    font-size: 10px; font-weight: 400; letter-spacing: 5px;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 20px;
+    display: flex; align-items: center; justify-content: center; gap: 20px;
+  }
+  .section-eyebrow::before, .section-eyebrow::after {
+    content: ''; width: 50px; height: 1px; background: var(--gold);
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(38px, 4vw, 58px); font-weight: 300;
+    color: var(--black); line-height: 1.2;
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  /* ─── CATALOG ─── */
+  #catalogo { background: var(--off-white); padding-bottom: 80px; }
+
+  .filter-bar {
+    display: flex; justify-content: center; gap: 8px;
+    padding: 0 60px 50px; flex-wrap: wrap;
+  }
+  .filter-btn {
+    font-size: 10px; font-weight: 400; letter-spacing: 3px;
+    text-transform: uppercase; padding: 10px 24px;
+    border: 1px solid var(--border); background: var(--white);
+    color: var(--gray-mid); cursor: pointer;
+    transition: all .3s;
+  }
+  .filter-btn:hover, .filter-btn.active {
+    background: var(--black); border-color: var(--black); color: var(--white);
+  }
+
+  .catalog-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 2px; padding: 0 60px;
+  }
+
+  .car-card {
+    background: var(--white);
+    cursor: pointer;
+    transition: transform .3s, box-shadow .3s;
+    position: relative; overflow: hidden;
+  }
+  .car-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(0,0,0,.1);
+    z-index: 1;
+  }
+
+  .car-img-wrap {
+    position: relative; overflow: hidden;
+    aspect-ratio: 16/10;
+    background: var(--cream);
+  }
+  .car-img-wrap img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform .6s ease;
+    display: block;
+  }
+  .car-card:hover .car-img-wrap img { transform: scale(1.06); }
+
+  .car-brand-badge {
+    position: absolute; top: 16px; left: 16px;
+    font-size: 8px; font-weight: 500; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--white);
+    background: rgba(0,0,0,.7); padding: 6px 12px;
+    backdrop-filter: blur(4px);
+  }
+
+  .car-tag {
+    position: absolute; top: 16px; right: 16px;
+    font-size: 8px; font-weight: 500; letter-spacing: 2px;
+    text-transform: uppercase; padding: 6px 12px;
+  }
+  .car-tag.novo { background: var(--gold); color: var(--white); }
+  .car-tag.destaque { background: var(--black); color: var(--white); }
+
+  .car-info {
+    padding: 28px 28px 32px;
+    border-bottom: 2px solid transparent;
+    transition: border-color .3s;
+  }
+  .car-card:hover .car-info { border-bottom-color: var(--gold); }
+
+  .car-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px; font-weight: 400; color: var(--black);
+    margin-bottom: 6px; line-height: 1.2;
+  }
+  .car-subtitle {
+    font-size: 11px; font-weight: 300; letter-spacing: 2px;
+    color: var(--gray-light); text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .car-specs {
+    display: flex; gap: 24px; margin-bottom: 24px;
+  }
+  .spec {
+    display: flex; flex-direction: column; gap: 3px;
+  }
+  .spec-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px; font-weight: 400; color: var(--black);
+  }
+  .spec-key {
+    font-size: 9px; font-weight: 300; letter-spacing: 2px;
+    color: var(--gray-light); text-transform: uppercase;
+  }
+
+  .car-price-row {
+    display: flex; align-items: flex-end; justify-content: space-between;
+  }
+  .car-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 400; color: var(--gold);
+  }
+  .car-price small {
+    font-family: 'Jost', sans-serif;
+    font-size: 10px; font-weight: 300; color: var(--gray-light);
+    display: block; margin-bottom: 2px; letter-spacing: 1px;
+  }
+
+  .car-cta {
+    display: inline-block; text-decoration: none;
+    font-size: 9px; font-weight: 500; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--white);
+    background: var(--black); padding: 12px 20px;
+    transition: background .3s;
+  }
+  .car-cta:hover { background: var(--gold); }
+
+  /* ─── ABOUT ─── */
+  #sobre {
+    display: grid; grid-template-columns: 1fr 1fr;
+    min-height: 600px;
+  }
+
+  .about-img {
+    position: relative; overflow: hidden;
+  }
+  .about-img img {
+    width: 100%; height: 100%; object-fit: cover;
+  }
+  .about-img::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(0,0,0,.5) 0%, transparent 70%);
+  }
+
+  .about-content {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 80px 80px 80px 80px;
+    background: var(--black);
+  }
+
+  .about-eyebrow {
+    font-size: 10px; font-weight: 400; letter-spacing: 5px;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 28px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .about-eyebrow::before { content: ''; width: 30px; height: 1px; background: var(--gold); }
+
+  .about-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 44px; font-weight: 300; line-height: 1.2;
+    color: var(--white); margin-bottom: 28px;
+  }
+  .about-title em { font-style: italic; color: var(--gold); }
+
+  .about-text {
+    font-size: 14px; font-weight: 300; line-height: 1.9;
+    color: rgba(255,255,255,.6); margin-bottom: 40px;
+  }
+
+  .about-features {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+  }
+  .feature {
+    display: flex; gap: 16px; align-items: flex-start;
+  }
+  .feature-icon {
+    width: 36px; height: 36px; flex-shrink: 0;
+    border: 1px solid var(--gold); color: var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+  }
+  .feature-text strong {
+    display: block; font-size: 11px; font-weight: 500;
+    letter-spacing: 2px; text-transform: uppercase;
+    color: var(--white); margin-bottom: 4px;
+  }
+  .feature-text span {
+    font-size: 12px; font-weight: 300; color: rgba(255,255,255,.5);
+  }
+
+  /* ─── CONTACT ─── */
+  #contato {
+    padding: 100px 60px;
+    background: var(--white);
+    text-align: center;
+  }
+
+  .contact-inner {
+    max-width: 600px; margin: 0 auto;
+  }
+
+  .contact-desc {
+    font-size: 14px; font-weight: 300; line-height: 1.9;
+    color: var(--gray-mid); margin: 28px 0 48px;
+  }
+
+  .contact-actions {
+    display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+  }
+
+  .contact-wpp {
+    display: inline-flex; align-items: center; gap: 12px;
+    text-decoration: none; font-size: 10px; font-weight: 500;
+    letter-spacing: 3px; text-transform: uppercase;
+    color: var(--white); background: #25D366;
+    padding: 18px 36px; transition: opacity .3s;
+  }
+  .contact-wpp:hover { opacity: .85; }
+
+  .contact-info {
+    display: flex; justify-content: center; gap: 60px;
+    margin-top: 60px; flex-wrap: wrap;
+  }
+  .info-item { text-align: center; }
+  .info-item strong {
+    display: block; font-size: 10px; font-weight: 500;
+    letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 8px;
+  }
+  .info-item span {
+    font-size: 13px; font-weight: 300; color: var(--gray-mid);
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--black); padding: 48px 60px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-top: 1px solid rgba(255,255,255,.05);
+    flex-wrap: wrap; gap: 24px;
+  }
+
+  .footer-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 300; letter-spacing: 4px;
+    color: var(--white);
+  }
+  .footer-brand span { color: var(--gold); }
+
+  .footer-copy {
+    font-size: 10px; font-weight: 300; letter-spacing: 2px;
+    color: rgba(255,255,255,.3);
+  }
+
+  /* ─── WHATSAPP FLOAT BOLINHA ─── */
+  .wpp-float {
+    position: fixed; bottom: 32px; right: 32px; z-index: 200;
+    display: flex; align-items: center; gap: 12px;
+    text-decoration: none;
+  }
+
+  .wpp-tooltip {
+    background: var(--white); color: var(--gray-dark);
+    font-size: 11px; font-weight: 400; letter-spacing: 1px;
+    padding: 10px 16px; border-radius: 8px;
+    white-space: nowrap;
+    box-shadow: 0 4px 20px rgba(0,0,0,.12);
+    opacity: 0; transform: translateX(8px);
+    transition: opacity .3s, transform .3s;
+    pointer-events: none;
+    position: relative;
+  }
+  .wpp-tooltip::after {
+    content: '';
+    position: absolute; right: -6px; top: 50%; transform: translateY(-50%);
+    border: 6px solid transparent;
+    border-right: none;
+    border-left-color: var(--white);
+  }
+  .wpp-float:hover .wpp-tooltip { opacity: 1; transform: translateX(0); }
+
+  .wpp-ball {
+    position: relative;
+    width: 62px; height: 62px;
+    flex-shrink: 0;
+  }
+
+  /* ondas de pulse */
+  .wpp-ball::before,
+  .wpp-ball::after {
+    content: '';
+    position: absolute; inset: 0;
+    border-radius: 50%;
+    background: #25D366;
+    animation: wppPulse 2.2s ease-out infinite;
+  }
+  .wpp-ball::after { animation-delay: 1.1s; }
+
+  @keyframes wppPulse {
+    0%   { transform: scale(1); opacity: .6; }
+    100% { transform: scale(2); opacity: 0; }
+  }
+
+  .wpp-circle {
+    position: relative; z-index: 1;
+    width: 62px; height: 62px; border-radius: 50%;
+    background: #25D366;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 6px 24px rgba(37,211,102,.45);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .wpp-float:hover .wpp-circle {
+    transform: scale(1.08);
+    box-shadow: 0 10px 32px rgba(37,211,102,.6);
+  }
+  .wpp-circle svg { width: 28px; height: 28px; fill: white; }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-eyebrow { animation: fadeUp .6s ease both; }
+  .hero-title { animation: fadeUp .7s .1s ease both; }
+  .hero-desc { animation: fadeUp .7s .2s ease both; }
+  .hero-actions { animation: fadeUp .7s .3s ease both; }
+
+  /* ─── MODAL ─── */
+  .modal-overlay {
+    position: fixed; inset: 0; z-index: 300;
+    background: rgba(0,0,0,.8); backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px;
+    opacity: 0; pointer-events: none; transition: opacity .3s;
+  }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+
+  .modal {
+    background: var(--white); max-width: 700px; width: 100%;
+    position: relative;
+    transform: translateY(20px); transition: transform .3s;
+  }
+  .modal-overlay.open .modal { transform: translateY(0); }
+
+  .modal-close {
+    position: absolute; top: 20px; right: 20px;
+    background: none; border: none; cursor: pointer;
+    font-size: 24px; color: var(--gray-mid); line-height: 1;
+  }
+
+  .modal-img { width: 100%; aspect-ratio: 16/9; object-fit: cover; background: var(--cream); }
+
+  .modal-body { padding: 36px 40px 40px; }
+  .modal-brand {
+    font-size: 9px; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 8px;
+  }
+  .modal-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 38px; font-weight: 300; margin-bottom: 16px;
+  }
+  .modal-desc {
+    font-size: 13px; font-weight: 300; line-height: 1.9;
+    color: var(--gray-mid); margin-bottom: 28px;
+  }
+  .modal-specs {
+    display: flex; gap: 32px; padding: 24px 0; border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border); margin-bottom: 28px;
+  }
+  .modal-spec-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px; color: var(--black);
+  }
+  .modal-spec-key {
+    font-size: 9px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gray-light); margin-top: 3px;
+  }
+  .modal-price-row {
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .modal-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px; color: var(--gold);
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 1024px) {
+    .catalog-grid { grid-template-columns: repeat(2, 1fr); }
+    nav { padding: 0 30px; }
+    .nav-links { display: none; }
+  }
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { min-height: 50vw; }
+    .hero-left { padding: 60px 30px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    #sobre { grid-template-columns: 1fr; }
+    .about-img { min-height: 320px; }
+    .about-content { padding: 60px 30px; }
+    .catalog-grid { grid-template-columns: 1fr; padding: 0 20px; }
+    .section-header { padding: 60px 20px 40px; }
+    #contato { padding: 60px 20px; }
+    footer { padding: 36px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="brand">RUFFOS</div>
+    <div class="tagline">Automóveis de Luxo</div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#catalogo">Catálogo</a></li>
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+  <a href="#contato" class="nav-cta">Fale Conosco</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Excelência Automotiva</div>
+    <h1 class="hero-title">
+      O prazer de<br>dirigir o <em>extraordinário</em>
+    </h1>
+    <p class="hero-desc">
+      Curadoria exclusiva dos automóveis mais desejados do mundo. 
+      Na Ruffos Cars, cada veículo é selecionado com rigor absoluto 
+      para oferecer uma experiência única de posse e exclusividade.
+    </p>
+    <div class="hero-actions">
+      <a href="#catalogo" class="btn-primary">Ver Catálogo</a>
+      <a href="#sobre" class="btn-secondary">Nossa história →</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-frame">
+      <img class="hero-img"
+        src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1200&q=80&auto=format"
+        alt="Carro de luxo Ruffos Cars">
+      <div class="hero-badge">
+        <span>15</span>
+        <span>Anos</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat-item">
+    <div class="stat-num">+<span>800</span></div>
+    <div class="stat-label">Clientes Satisfeitos</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num"><span>12</span></div>
+    <div class="stat-label">Marcas Premium</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">+<span>200</span></div>
+    <div class="stat-label">Veículos Entregues</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num"><span>15</span></div>
+    <div class="stat-label">Anos de Mercado</div>
+  </div>
+</div>
+
+<div class="gold-bar"></div>
+
+<!-- CATÁLOGO -->
+<section id="catalogo">
+  <div class="section-header">
+    <div class="section-eyebrow">Nosso Portfólio</div>
+    <h2 class="section-title">Catálogo de <em>Veículos</em></h2>
+  </div>
+
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterCars('all', this)">Todos</button>
+    <button class="filter-btn" onclick="filterCars('bmw', this)">BMW</button>
+    <button class="filter-btn" onclick="filterCars('mercedes', this)">Mercedes-Benz</button>
+    <button class="filter-btn" onclick="filterCars('audi', this)">Audi</button>
+  </div>
+
+  <div class="catalog-grid" id="catalogGrid"></div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <div class="about-img">
+    <img src="https://images.unsplash.com/photo-1560958089-b8a1929cea89?w=900&q=80&auto=format"
+      alt="Showroom Ruffos Cars">
+  </div>
+  <div class="about-content">
+    <div class="about-eyebrow">Nossa Essência</div>
+    <h2 class="about-title">Luxo não é<br><em>opção</em>, é padrão</h2>
+    <p class="about-text">
+      Há 15 anos, a Ruffos Cars redefine o conceito de aquisição de veículos premium no Brasil. 
+      Nosso showroom reúne as joias mais exclusivas do mercado automotivo — de sedãs de alta 
+      performance a SUVs de prestígio internacional — com atendimento totalmente personalizado.
+    </p>
+    <div class="about-features">
+      <div class="feature">
+        <div class="feature-icon">✦</div>
+        <div class="feature-text">
+          <strong>Garantia Total</strong>
+          <span>Cobertura completa em todos os veículos</span>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">◈</div>
+        <div class="feature-text">
+          <strong>Financiamento</strong>
+          <span>Condições exclusivas e personalizadas</span>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">⊕</div>
+        <div class="feature-text">
+          <strong>Pós-Venda</strong>
+          <span>Suporte dedicado pós-aquisição</span>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">◇</div>
+        <div class="feature-text">
+          <strong>Importação</strong>
+          <span>Pedidos especiais e edições limitadas</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato">
+  <div class="contact-inner">
+    <div class="section-eyebrow" style="justify-content:center;">Fale Conosco</div>
+    <h2 class="section-title">Pronto para o seu <em>próximo</em> veículo?</h2>
+    <p class="contact-desc">
+      Nossa equipe de especialistas está disponível para apresentar 
+      as melhores opções do nosso catálogo e criar uma proposta sob medida para você.
+    </p>
+    <div class="contact-actions">
+      <a href="https://wa.me/5516996187195?text=Oi%20vi%20vc%20no%20site%20e%20quero%20saber%20mais"
+        class="contact-wpp" target="_blank">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="white">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+        Chamar no WhatsApp
+      </a>
+    </div>
+
+    <div class="contact-info">
+      <div class="info-item">
+        <strong>Telefone</strong>
+        <span>(16) 99618-7195</span>
+      </div>
+      <div class="info-item">
+        <strong>Horário</strong>
+        <span>Seg–Sex: 9h às 19h · Sáb: 9h às 14h</span>
+      </div>
+      <div class="info-item">
+        <strong>Atendimento</strong>
+        <span>Presencial e Online</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">RUFFOS <span>CARS</span></div>
+  <div class="footer-copy">© 2026 Ruffos Cars · Todos os direitos reservados para o <span style="color:var(--gold);letter-spacing:1px;">Rick Lindo</span></div>
+</footer>
+
+<!-- WHATSAPP FLOAT BOLINHA -->
+<a class="wpp-float" href="https://wa.me/5516996187195?text=Oi%20vi%20vc%20no%20site%20e%20quero%20saber%20mais" target="_blank" title="Fale conosco">
+  <div class="wpp-tooltip">Fale conosco agora! 👋</div>
+  <div class="wpp-ball">
+    <div class="wpp-circle">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    </div>
+  </div>
+</a>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="carModal" onclick="closeModal(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="document.getElementById('carModal').classList.remove('open')">✕</button>
+    <img id="modalImg" class="modal-img" src="" alt="">
+    <div class="modal-body">
+      <div class="modal-brand" id="modalBrand"></div>
+      <div class="modal-title" id="modalTitle"></div>
+      <div class="modal-desc" id="modalDesc"></div>
+      <div class="modal-specs" id="modalSpecs"></div>
+      <div class="modal-price-row">
+        <div class="modal-price" id="modalPrice"></div>
+        <a id="modalWpp" href="#" target="_blank" class="btn-primary">
+          Tenho Interesse
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const cars = [
+  {
+    brand: 'BMW', category: 'bmw', tag: 'novo',
+    name: 'BMW M4 Competition',
+    subtitle: '2025 · Coupé Esportivo',
+    img: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?w=800&q=80&auto=format',
+    price: 'R$ 899.950',
+    motor: '3.0 S58 Biturbo', potencia: '510 cv', cambio: 'M DCT 8v',
+    desc: 'O M4 Competition é a síntese perfeita entre beleza e brutalidade. Com o motor S58 biturbo de 510 cv, tração traseira e câmbio M DCT de dupla embreagem, entrega 0 a 100 km/h em apenas 3,9 segundos. O coupé mais icônico da BMW M.',
+    specs: [
+      { val: '3.0 Twin', key: 'Motor' },
+      { val: '510 cv', key: 'Potência' },
+      { val: '3,9 s', key: '0–100 km/h' },
+      { val: '290 km/h', key: 'Vel. Máx.' }
+    ]
+  },
+  {
+    brand: 'BMW', category: 'bmw', tag: 'destaque',
+    name: 'BMW X7 xDrive50e',
+    subtitle: '2025 · SUV Full-Size · Plug-in Hybrid',
+    img: 'https://images.unsplash.com/photo-1520031441872-265e4ff70366?w=800&q=80&auto=format',
+    price: 'R$ 1.290.000',
+    motor: '3.0 Biturbo + Elétrico', potencia: '489 cv', cambio: 'Steptronic 8v',
+    desc: 'O BMW X7 xDrive50e representa o topo da linha de SUVs premium da BMW. Sete lugares em couro Merino, painel panorâmico curvo, suspensão adaptativa e sistema plug-in com mais de 80 km de autonomia elétrica. Presença e tecnologia absolutas.',
+    specs: [
+      { val: 'Plug-in', key: 'Motor' },
+      { val: '489 cv', key: 'Potência' },
+      { val: '5,4 s', key: '0–100 km/h' },
+      { val: '80+ km', key: 'Autôn. Elét.' }
+    ]
+  },
+  {
+    brand: 'BMW', category: 'bmw', tag: null,
+    name: 'BMW Serie 7 760i',
+    subtitle: '2025 · Sedã de Luxo',
+    img: 'https://images.unsplash.com/photo-1561132823-b95b93a56f7b?w=800&q=80&auto=format',
+    price: 'R$ 1.580.000',
+    motor: '4.4 V8 Biturbo', potencia: '544 cv', cambio: 'Steptronic 8v',
+    desc: 'A Série 7 760i é o ápice da engenharia alemã de luxo. Motor V8 biturbo de 544 cv, tela traseira de entretenimento de 31", massagem de 8 zonas, condução autônoma nível 3 e acabamento em madeira Fineline com realce em cristal. O sedã definitivo.',
+    specs: [
+      { val: '4.4 V8', key: 'Motor' },
+      { val: '544 cv', key: 'Potência' },
+      { val: '4,2 s', key: '0–100 km/h' },
+      { val: '250 km/h', key: 'Vel. Máx.' }
+    ]
+  },
+  {
+    brand: 'Mercedes-Benz', category: 'mercedes', tag: 'destaque',
+    name: 'Mercedes-AMG GT 63',
+    subtitle: '2025 · Gran Turismo · V8',
+    img: 'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=800&q=80&auto=format',
+    price: 'R$ 2.150.000',
+    motor: '4.0 V8 Biturbo AMG', potencia: '630 cv', cambio: 'AMG Speedshift 9G',
+    desc: 'O AMG GT 63 é um Grande Turismo de categoria absoluta. O coração V8 biturbo de 630 cv com som singular, suspensão AMG Ride Control+ e diferencial traseiro AMG tornam cada curva uma experiência de pilotagem pura. Obra-prima de Affalterbach.',
+    specs: [
+      { val: '4.0 V8', key: 'Motor' },
+      { val: '630 cv', key: 'Potência' },
+      { val: '3,2 s', key: '0–100 km/h' },
+      { val: '315 km/h', key: 'Vel. Máx.' }
+    ]
+  },
+  {
+    brand: 'Mercedes-Benz', category: 'mercedes', tag: 'novo',
+    name: 'Mercedes-Benz EQS 580',
+    subtitle: '2025 · Sedã Elétrico de Luxo',
+    img: 'https://images.unsplash.com/photo-1502877338535-766e1452684a?w=800&q=80&auto=format',
+    price: 'R$ 1.890.000',
+    motor: '100% Elétrico', potencia: '516 cv', cambio: 'Mono-marcha',
+    desc: 'O EQS 580 redefine o conceito de luxo elétrico. O Hyperscreen de 141 cm de largura domina o interior minimalista e futurista. Autonomia de até 780 km por carga, suspensão pneumática com inclinação ativa em curvas e zero emissões. O futuro hoje.',
+    specs: [
+      { val: 'Elétrico', key: 'Motor' },
+      { val: '516 cv', key: 'Potência' },
+      { val: '4,3 s', key: '0–100 km/h' },
+      { val: '780 km', key: 'Autonomia' }
+    ]
+  },
+  {
+    brand: 'Mercedes-Benz', category: 'mercedes', tag: null,
+    name: 'Mercedes GLE 63 AMG S',
+    subtitle: '2025 · SUV Esportivo · AMG',
+    img: 'https://images.unsplash.com/photo-1519245659620-e859806a8d3b?w=800&q=80&auto=format',
+    price: 'R$ 1.490.000',
+    motor: '4.0 V8 Biturbo', potencia: '612 cv', cambio: 'AMG 9G-Tronic',
+    desc: 'O GLE 63 AMG S combina a versatilidade de um SUV premium com a ferocidade de uma esportiva de alto nível. V8 de 612 cv, tração 4MATIC+ com vetor de torque, suspensão AIRMATIC e o inconfundível ronco AMG em cada acelerada.',
+    specs: [
+      { val: '4.0 V8', key: 'Motor' },
+      { val: '612 cv', key: 'Potência' },
+      { val: '3,8 s', key: '0–100 km/h' },
+      { val: '280 km/h', key: 'Vel. Máx.' }
+    ]
+  },
+  {
+    brand: 'Audi', category: 'audi', tag: 'novo',
+    name: 'Audi RS e-tron GT',
+    subtitle: '2025 · Gran Turismo Elétrico',
+    img: 'https://images.unsplash.com/photo-1614200187524-dc4b892acf16?w=800&q=80&auto=format',
+    price: 'R$ 1.780.000',
+    motor: '100% Elétrico', potencia: '598 cv', cambio: 'Redutora 2v',
+    desc: 'O RS e-tron GT é a prova de que sustentabilidade e emoção podem coexistir. Plataforma PPE desenvolvida com a Porsche, carregamento ultrarápido 270 kW e design de coupé esportivo de quatro portas que rouba a atenção em qualquer lugar.',
+    specs: [
+      { val: 'Elétrico', key: 'Motor' },
+      { val: '598 cv', key: 'Potência' },
+      { val: '3,3 s', key: '0–100 km/h' },
+      { val: '250 km/h', key: 'Vel. Máx.' }
+    ]
+  },
+  {
+    brand: 'Audi', category: 'audi', tag: 'destaque',
+    name: 'Audi R8 V10 Performance',
+    subtitle: '2025 · Superesportivo · Last Edition',
+    img: 'https://images.unsplash.com/photo-1544185936-66bfc3a59c80?w=800&q=80&auto=format',
+    price: 'R$ 2.490.000',
+    motor: '5.2 V10 Atmosférico', potencia: '620 cv', cambio: 'S Tronic 7v',
+    desc: 'Uma das últimas expressões do motor V10 atmosférico na história dos superesportivos. O R8 V10 Performance é um ícone em vida — 620 cv a 8.000 rpm, tração integral quattro e o som inigualável de dez cilindros sem turbina. Colecionável.',
+    specs: [
+      { val: '5.2 V10', key: 'Motor' },
+      { val: '620 cv', key: 'Potência' },
+      { val: '3,1 s', key: '0–100 km/h' },
+      { val: '331 km/h', key: 'Vel. Máx.' }
+    ]
+  },
+  {
+    brand: 'Audi', category: 'audi', tag: null,
+    name: 'Audi Q8 RS',
+    subtitle: '2025 · SUV Esportivo · 4.0 V8',
+    img: 'https://images.unsplash.com/photo-1606152421802-db97b9c7a11b?w=800&q=80&auto=format',
+    price: 'R$ 1.190.000',
+    motor: '4.0 V8 Biturbo', potencia: '600 cv', cambio: 'Tiptronic 8v',
+    desc: 'O RS Q8 é o SUV de desempenho mais poderoso da Audi. Carroceria de coupé, motor V8 biturbo de 600 cv com sistema mild-hybrid, tração quattro com diferencial central e suspensão pneumática esportiva. A escolha de quem não aceita compromissos.',
+    specs: [
+      { val: '4.0 V8', key: 'Motor' },
+      { val: '600 cv', key: 'Potência' },
+      { val: '3,8 s', key: '0–100 km/h' },
+      { val: '280 km/h', key: 'Vel. Máx.' }
+    ]
+  },
+];
+
+function renderCards(filter) {
+  const grid = document.getElementById('catalogGrid');
+  const filtered = filter === 'all' ? cars : cars.filter(c => c.category === filter);
+  grid.innerHTML = filtered.map((car, i) => `
+    <div class="car-card" data-index="${cars.indexOf(car)}" onclick="openModal(${cars.indexOf(car)})">
+      <div class="car-img-wrap">
+        <img src="${car.img}" alt="${car.name}" loading="lazy">
+        <div class="car-brand-badge">${car.brand}</div>
+        ${car.tag ? `<div class="car-tag ${car.tag}">${car.tag === 'novo' ? 'Novo' : 'Destaque'}</div>` : ''}
+      </div>
+      <div class="car-info">
+        <div class="car-name">${car.name}</div>
+        <div class="car-subtitle">${car.subtitle}</div>
+        <div class="car-specs">
+          <div class="spec"><div class="spec-val">${car.motor}</div><div class="spec-key">Motor</div></div>
+          <div class="spec"><div class="spec-val">${car.potencia}</div><div class="spec-key">Potência</div></div>
+          <div class="spec"><div class="spec-val">${car.cambio}</div><div class="spec-key">Câmbio</div></div>
+        </div>
+        <div class="car-price-row">
+          <div class="car-price"><small>a partir de</small>${car.price}</div>
+          <span class="car-cta">Ver Mais</span>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterCars(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderCards(cat);
+}
+
+function openModal(i) {
+  const car = cars[i];
+  document.getElementById('modalImg').src = car.img;
+  document.getElementById('modalBrand').textContent = car.brand + ' · ' + car.subtitle;
+  document.getElementById('modalTitle').textContent = car.name;
+  document.getElementById('modalDesc').textContent = car.desc;
+  document.getElementById('modalPrice').innerHTML = `<small style="font-family:Jost;font-size:11px;color:#9a9a9a;font-weight:300;">a partir de</small>${car.price}`;
+  document.getElementById('modalSpecs').innerHTML = car.specs.map(s => `
+    <div>
+      <div class="modal-spec-val">${s.val}</div>
+      <div class="modal-spec-key">${s.key}</div>
+    </div>
+  `).join('');
+  const msg = encodeURIComponent(`Oi vi vc no site e quero saber mais sobre o ${car.name}`);
+  document.getElementById('modalWpp').href = `https://wa.me/5516996187195?text=${msg}`;
+  document.getElementById('carModal').classList.add('open');
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('carModal')) {
+    document.getElementById('carModal').classList.remove('open');
+  }
+}
+
+// Init
+renderCards('all');
+</script>
+</body>
+</html>
